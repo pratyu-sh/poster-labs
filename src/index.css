@@ -1,0 +1,609 @@
+/* ============================================
+   POSTERLABS - DESIGN SYSTEM
+   Premium AI Poster SaaS
+   ============================================ */
+
+/* ============================================
+   TYPOGRAPHY SYSTEM
+   Clash Display  →  hero / marketing headlines
+   Satoshi        →  UI, nav, body, buttons
+   Neue Montreal  →  poster editor / creative
+   Inter          →  system fallback
+   ============================================ */
+
+/* === RESET === */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* === CSS VARIABLES / DESIGN TOKENS === */
+:root {
+  /* ── Colors — Near-black + Acid Lime ── */
+  --bg: #080808;
+  --surface: #0E0E0E;
+  --card: #131313;
+  --card-hover: #1a1a1a;
+  --border: rgba(255, 255, 255, 0.07);
+  --border-hover: rgba(255, 255, 255, 0.15);
+
+  /* Primary accent: Acid Lime Green */
+  --green: #B5FF47;
+  --green-dim: #8BCC33;
+  --green-glow: rgba(181, 255, 71, 0.15);
+  --green-border: rgba(181, 255, 71, 0.25);
+
+  /* Legacy accents — kept for backward compat but de-prioritized */
+  --purple: #6C5CE7;
+  --purple-light: #8B7CF8;
+  --blue: #00D1FF;
+  --pink: #FF4D8D;
+  --gold: #E7C873;
+
+  /* Text */
+  --text-primary: #FFFFFF;
+  --text-secondary: rgba(255,255,255,0.55);
+  --text-muted: rgba(255,255,255,0.28);
+
+  /* Gradients */
+  --grad-primary:  linear-gradient(135deg, #B5FF47 0%, #7EE83A 100%);
+  --grad-green:    linear-gradient(135deg, #B5FF47 0%, #00D1FF 100%);
+  --grad-pink:     linear-gradient(135deg, #FF4D8D 0%, #6C5CE7 100%);
+  --grad-gold:     linear-gradient(135deg, #E7C873 0%, #FF4D8D 100%);
+  --grad-surface:  linear-gradient(180deg, #0E0E0E 0%, #080808 100%);
+  --grad-hero:     radial-gradient(ellipse 70% 50% at 50% -5%, rgba(181,255,71,0.12) 0%, transparent 65%);
+
+  /* Glow effects */
+  --glow-green:    0 0 40px rgba(181, 255, 71, 0.25);
+  --glow-purple:   0 0 40px rgba(108, 92, 231, 0.3);
+  --glow-blue:     0 0 40px rgba(0, 209, 255, 0.3);
+  --glow-pink:     0 0 40px rgba(255, 77, 141, 0.3);
+  --glow-card:     0 8px 40px rgba(0, 0, 0, 0.7);
+
+  /* ── Font Families ── */
+  --font-display:   'Clash Display', 'Inter', sans-serif;   /* hero / marketing */
+  --font-ui:        'Satoshi', 'Inter', sans-serif;          /* nav, buttons, UI */
+  --font-body:      'Satoshi', 'Inter', sans-serif;          /* body / paragraphs */
+  --font-creative:  'Neue Montreal', 'Satoshi', 'Inter', sans-serif; /* poster editor */
+  --font-fallback:  'Inter', system-ui, sans-serif;          /* system fallback */
+
+  /* ── Type Scale (responsive clamp) ── */
+  /* Hero XL  — Clash Display, desktop 72px → mobile 40px */
+  --text-hero-xl:   clamp(40px, 6.5vw, 72px);
+  /* Hero — Clash Display, desktop 56px → mobile 36px */
+  --text-hero:      clamp(36px, 5vw, 56px);
+  /* Section Title — desktop 40px → mobile 28px */
+  --text-section:   clamp(28px, 3.5vw, 40px);
+  /* Subheading — desktop 28px → mobile 22px */
+  --text-sub:       clamp(22px, 2.5vw, 28px);
+  /* Card Title — fixed 22px */
+  --text-card:      22px;
+  /* Body — 16px minimum */
+  --text-body:      16px;
+  /* Small Text */
+  --text-sm:        14px;
+  /* Caption */
+  --text-caption:   12px;
+
+  /* ── Font Weights ── */
+  --fw-light:       300;   /* Satoshi Light — captions, small UI */
+  --fw-regular:     400;   /* Satoshi Regular — body */
+  --fw-medium:      500;   /* Satoshi Medium — UI headings, nav, buttons */
+  --fw-semibold:    600;   /* Clash Display Semibold — hero titles */
+  --fw-bold:        700;   /* Satoshi Bold — labels, card titles */
+  --fw-extrabold:   800;   /* display extra-bold */
+
+  /* ── Line Heights ── */
+  --lh-hero:        1.1;   /* hero headings, tight */
+  --lh-section:     1.2;   /* section headings */
+  --lh-sub:         1.3;   /* subheadings */
+  --lh-body:        1.6;   /* body copy */
+  --lh-caption:     1.4;   /* captions */
+
+  /* ── Letter Spacing ── */
+  --ls-hero:        -0.03em;  /* hero titles — tightest */
+  --ls-section:     -0.02em;  /* section titles */
+  --ls-ui:          -0.01em;  /* UI labels */
+  --ls-body:         0em;     /* body text — neutral */
+  --ls-caption:      0.04em;  /* captions — slightly open */
+  --ls-label:        0.08em;  /* ALL CAPS labels */
+
+  /* Spacing */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* === BASE STYLES === */
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* === SCROLLBAR === */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--card);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* ============================================
+   TYPOGRAPHY UTILITIES
+   ============================================ */
+
+/* Base heading defaults — Clash Display */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: var(--ls-hero);
+  line-height: var(--lh-hero);
+  font-weight: var(--fw-semibold);
+}
+
+h4, h5, h6 {
+  font-family: var(--font-ui);
+  letter-spacing: var(--ls-ui);
+  line-height: var(--lh-sub);
+  font-weight: var(--fw-bold);
+}
+
+/* Hero XL — Clash Display, 72px desktop */
+.text-hero-xl {
+  font-family: var(--font-display);
+  font-size: var(--text-hero-xl);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-hero);
+  letter-spacing: var(--ls-hero);
+}
+
+/* Hero — Clash Display, 56px desktop */
+.text-hero {
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-hero);
+  letter-spacing: var(--ls-hero);
+}
+
+/* Section Title — Clash Display */
+.text-section {
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-section);
+  letter-spacing: var(--ls-section);
+}
+
+/* Subheading — Satoshi Bold */
+.text-sub {
+  font-family: var(--font-ui);
+  font-size: var(--text-sub);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-sub);
+  letter-spacing: var(--ls-ui);
+}
+
+/* Card Title — Satoshi Bold */
+.text-card-title {
+  font-family: var(--font-ui);
+  font-size: var(--text-card);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-sub);
+  letter-spacing: var(--ls-ui);
+}
+
+/* Body — Satoshi Regular */
+.text-body {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-body);
+  color: var(--text-secondary);
+}
+
+/* Small — Satoshi Regular */
+.text-sm {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-body);
+  color: var(--text-secondary);
+}
+
+/* Caption — Satoshi Light */
+.text-caption {
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  font-weight: var(--fw-light);
+  line-height: var(--lh-caption);
+  letter-spacing: var(--ls-caption);
+  color: var(--text-muted);
+}
+
+/* UI Label — Satoshi Medium (ALL CAPS) */
+.text-label {
+  font-family: var(--font-ui);
+  font-size: var(--text-caption);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Satoshi weight helpers */
+.fw-light    { font-weight: var(--fw-light); }
+.fw-regular  { font-weight: var(--fw-regular); }
+.fw-medium   { font-weight: var(--fw-medium); }
+.fw-bold     { font-weight: var(--fw-bold); }
+.fw-extrabold{ font-weight: var(--fw-extrabold); }
+
+/* Creative font — Neue Montreal (poster editor) */
+.font-creative {
+  font-family: var(--font-creative);
+}
+
+/* === GRADIENT TEXT === */
+.grad-text {
+  background: var(--grad-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.grad-text-pink {
+  background: var(--grad-pink);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.grad-text-gold {
+  background: var(--grad-gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* === GLASS EFFECT === */
+.glass {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+}
+
+.glass-strong {
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border: 1px solid var(--border-hover);
+}
+
+/* === BUTTONS === */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-ui);          /* Satoshi */
+  font-size: 15px;
+  font-weight: var(--fw-medium);        /* Satoshi Medium */
+  letter-spacing: var(--ls-ui);
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  transition: all 0.3s var(--ease-out);
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--green);
+  color: #080808;
+  box-shadow: 0 4px 32px rgba(181, 255, 71, 0.3);
+  font-weight: var(--fw-bold);
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #c8ff72;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.btn-primary:hover::before {
+  opacity: 1;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 8px 48px rgba(181, 255, 71, 0.45);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-hover);
+}
+
+.btn-secondary:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255,255,255,0.04);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+}
+
+.btn-ghost:hover {
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+}
+
+.btn-lg {
+  padding: 16px 40px;
+  font-size: 17px;
+  border-radius: var(--radius-lg);
+}
+
+.btn-sm {
+  padding: 8px 18px;
+  font-size: 13px;
+  border-radius: var(--radius-sm);
+}
+
+/* === CARDS === */
+.card {
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: all 0.4s var(--ease-out);
+}
+
+.card:hover {
+  border-color: var(--green-border);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 40px rgba(181,255,71,0.08), var(--glow-card);
+}
+
+/* === BADGE === */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 100px;
+  font-family: var(--font-ui);
+  font-size: var(--text-caption);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  background: var(--green-glow);
+  border: 1px solid var(--green-border);
+  color: var(--green);
+}
+
+.badge-blue {
+  background: rgba(0, 209, 255, 0.08);
+  border-color: rgba(0, 209, 255, 0.2);
+  color: var(--blue);
+}
+
+.badge-pink {
+  background: rgba(255, 77, 141, 0.08);
+  border-color: rgba(255, 77, 141, 0.2);
+  color: var(--pink);
+}
+
+/* === INPUT === */
+.input {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  outline: none;
+  transition: all 0.3s var(--ease-out);
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+}
+
+.input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(181, 255, 71, 0.1);
+}
+
+/* === SECTION LAYOUT === */
+.section {
+  padding: 100px 0;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.container-sm {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* === GRID === */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+/* === DIVIDER === */
+.divider {
+  height: 1px;
+  background: var(--border);
+  width: 100%;
+}
+
+/* === NOISE TEXTURE OVERLAY === */
+.noise::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.4;
+  z-index: 9999;
+}
+
+/* === SPOTLIGHT GLOW === */
+.spotlight {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(108, 92, 231, 0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* === TAG SELECTOR === */
+.tag-btn {
+  padding: 8px 18px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  transition: all 0.25s var(--ease-out);
+}
+
+.tag-btn:hover {
+  border-color: var(--border-hover);
+  color: var(--text-secondary);
+}
+
+.tag-btn.active {
+  background: rgba(181, 255, 71, 0.12);
+  border-color: rgba(181, 255, 71, 0.35);
+  color: var(--green);
+}
+
+/* === ANIMATIONS === */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes floatReverse {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(20px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(108, 92, 231, 0.3); }
+  50% { box-shadow: 0 0 60px rgba(108, 92, 231, 0.6); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes scan-line {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.anim-float { animation: float 6s ease-in-out infinite; }
+.anim-float-reverse { animation: floatReverse 5s ease-in-out infinite; }
+.anim-float-delay { animation: float 7s ease-in-out infinite 2s; }
+.anim-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+
+/* === LOADING SKELETON === */
+.skeleton {
+  background: linear-gradient(90deg, var(--card) 25%, var(--card-hover) 50%, var(--card) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
+
+/* === POSTER ASPECT RATIOS === */
+.poster-a4 { aspect-ratio: 1 / 1.414; }
+.poster-a3 { aspect-ratio: 1 / 1.414; }
+.poster-a5 { aspect-ratio: 1 / 1.414; }
+.poster-square { aspect-ratio: 1 / 1; }
+.poster-cinematic { aspect-ratio: 21 / 9; }
+
+/* === RESPONSIVE === */
+@media (max-width: 1024px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .section { padding: 60px 0; }
+  .container { padding: 0 20px; }
+  .container-sm { padding: 0 20px; }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .btn-lg { padding: 14px 28px; font-size: 15px; }
+}
